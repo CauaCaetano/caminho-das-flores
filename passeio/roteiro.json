@@ -1,0 +1,200 @@
+{
+ "comeco": "chegada",
+ "lugares": {
+  "chegada": {
+   "nome": "Chegada",
+   "lente": 61,
+   "y": 0,
+   "p": 0,
+   "z": 2.36,
+   "saidas": [
+    {
+     "para": "sacada",
+     "y": -11.4,
+     "p": 7.1,
+     "texto": "Subir para a sacada"
+    },
+    {
+     "para": "varanda-rede",
+     "y": 13.3,
+     "p": 4.4,
+     "texto": "Varanda"
+    }
+   ]
+  },
+  "varanda-rede": {
+   "nome": "Rede",
+   "lente": 83,
+   "y": 0,
+   "p": 0,
+   "z": 0.38,
+   "saidas": [
+    {
+     "para": "varanda-mesa",
+     "y": -8.1,
+     "p": 0.0,
+     "texto": "Ir à mesa"
+    },
+    {
+     "para": "quarto",
+     "y": 31.8,
+     "p": 11.3,
+     "texto": "Entrar no quarto"
+    }
+   ]
+  },
+  "varanda-mesa": {
+   "nome": "Mesa na varanda",
+   "lente": 43,
+   "y": 0,
+   "p": 0,
+   "z": 1.74,
+   "saidas": [
+    {
+     "para": "varanda-rede",
+     "y": -13.2,
+     "p": -2.9,
+     "texto": "Voltar à rede"
+    },
+    {
+     "para": "serra",
+     "y": 13.2,
+     "p": -11.5,
+     "texto": "Ver a serra"
+    }
+   ]
+  },
+  "sacada": {
+   "nome": "Sacada",
+   "lente": 43,
+   "y": 0,
+   "p": 0,
+   "z": 1.01,
+   "saidas": [
+    {
+     "para": "quarto",
+     "y": -14.1,
+     "p": -2.9,
+     "texto": "Entrar no quarto"
+    },
+    {
+     "para": "chegada",
+     "y": 6.7,
+     "p": 21.6,
+     "texto": "Voltar à chegada"
+    }
+   ]
+  },
+  "quarto": {
+   "nome": "Da cama",
+   "lente": 70,
+   "y": 0,
+   "p": 0,
+   "z": 0.61,
+   "saidas": [
+    {
+     "para": "banheira",
+     "y": -19.2,
+     "p": 11.1,
+     "texto": "Banheira"
+    },
+    {
+     "para": "sacada",
+     "y": 21.3,
+     "p": 0.0,
+     "texto": "Sacada"
+    },
+    {
+     "para": "quarto-mesa",
+     "y": 7.9,
+     "p": 33.1,
+     "texto": "Olhar para trás"
+    }
+   ]
+  },
+  "quarto-mesa": {
+   "nome": "Mesa e TV",
+   "lente": 87,
+   "y": 0,
+   "p": 0,
+   "z": 1.11,
+   "saidas": [
+    {
+     "para": "banheira",
+     "y": 40.5,
+     "p": 20.8,
+     "texto": "Banheira"
+    },
+    {
+     "para": "quarto-vermelho",
+     "y": -20.8,
+     "p": 26.9,
+     "texto": "Cama"
+    },
+    {
+     "para": "chegada",
+     "y": 7.6,
+     "p": 4.0,
+     "texto": "Sair"
+    }
+   ]
+  },
+  "quarto-vermelho": {
+   "nome": "Cama",
+   "lente": 58,
+   "y": 0,
+   "p": 0,
+   "z": 1.03,
+   "saidas": [
+    {
+     "para": "quarto",
+     "y": 0.0,
+     "p": 2.4,
+     "texto": "Deitar e olhar a serra"
+    },
+    {
+     "para": "quarto-mesa",
+     "y": 21.2,
+     "p": -2.2,
+     "texto": "Mesa e TV"
+    }
+   ]
+  },
+  "banheira": {
+   "nome": "Banheira",
+   "lente": 72,
+   "y": 0,
+   "p": 0,
+   "z": 0.5,
+   "saidas": [
+    {
+     "para": "sacada",
+     "y": 9.9,
+     "p": -10.1,
+     "texto": "Sacada"
+    },
+    {
+     "para": "quarto",
+     "y": 0.0,
+     "p": 32.3,
+     "texto": "Voltar ao quarto"
+    }
+   ]
+  },
+  "serra": {
+   "nome": "Vista",
+   "lente": 41,
+   "y": 0,
+   "p": 0,
+   "z": 12.75,
+   "saidas": [
+    {
+     "para": "varanda-mesa",
+     "y": 0.0,
+     "p": 19.0,
+     "texto": "Voltar à varanda"
+    }
+   ]
+  }
+ }
+}
