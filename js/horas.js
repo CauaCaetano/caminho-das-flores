@@ -24,7 +24,7 @@ const dia = document.getElementById('dia'), topo = document.querySelector('.topo
 if (dia) {
   const palco = dia.querySelector('.dia-palco'), cenas = [...dia.querySelectorAll('.cena')], paradas = [...dia.querySelectorAll('.trilha button')], traco = dia.querySelector('.trilha .feito'), n = cenas.length;
   const onde = () => { const r = dia.getBoundingClientRect(), v = r.height - palco.offsetHeight; return Math.min(n - 1, Math.max(0, -r.top / v * (n - 1))) || 0; }; let era = -1;
-  const passa = () => { const s = onde(), k = Math.round(s); cenas.forEach((c, i) => { const o = 1 - liso(.24, .42, Math.abs(s - i)); c.style.opacity = o; c.style.visibility = o < .02 ? 'hidden' : 'visible'; if (!calmo) c.style.transform = `translateY(${(i - s) * 70}px)`; }); traco.style.strokeDashoffset = 1 - s / (n - 1);
+  const passa = () => { const s = onde(), k = Math.round(s); cenas.forEach((c, i) => { const o = 1 - liso(.24, .42, Math.abs(s - i)); c.style.opacity = o; c.style.visibility = o < .02 ? 'hidden' : 'visible'; if (!calmo) c.style.transform = `translateY(${(i - s) * 70}px)`; }); traco.style.strokeDashoffset = 1 - s / (n - 1); palco.style.setProperty('--sobra', Math.max(0, Math.round(dia.getBoundingClientRect().top)) + 'px');
     if (k !== era) { era = k; paradas.forEach((b, i) => { b.classList.toggle('aberta', i <= k); i === k ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); }); palco.style.setProperty('--cor', cenas[k].dataset.cor); palco.style.setProperty('--luz', cenas[k].dataset.luz); palco.dataset.lado = cenas[k].dataset.lado; }
     topo.classList.toggle('sobre', dia.getBoundingClientRect().bottom > 90); };
   passa(); addEventListener('scroll', passa, { passive: true }); addEventListener('resize', passa);
