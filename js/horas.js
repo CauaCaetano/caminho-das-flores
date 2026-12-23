@@ -7,14 +7,14 @@ function liga(caixa, onde) {
   const simples = () => { const s = onde(), i = Math.min(imgs.length - 1, Math.floor(s)), p = liso(.3, .8, s - i); imgs.forEach((x, k) => { x.style.opacity = k < i || k > i + 1 ? 0 : k === i ? 1 : p; }); };
   const N = calmo ? null : nevoa(tela, { teto: matchMedia('(max-width:860px)').matches ? 1.35 : 1.25 }); if (!N) { simples(); addEventListener('scroll', simples, { passive: true }); return; }
   let vis = true, s = onde(), t0 = 0, mx = 0, my = 0, ax = 0, ay = 0, sujo = true, ult = 0;
-  const poe = async (i, k) => { try { await pronta(i); const [x, y] = num(i.dataset.foco); F[k] = { ...N.foto(i, x, y), c: num(i.dataset.nevoa), f: +i.dataset.fogo || 0, s: +i.dataset.solta || 0 }; sujo = true; if (!k) { caixa.prepend(tela); N.mede(); t0 = performance.now(); caixa.classList.add('viva'); requestAnimationFrame(quadro); } } catch { /* a foto normal continua no lugar */ } };
+  const poe = async (i, k) => { try { await pronta(i); const [x, y] = num(i.dataset.foco); F[k] = { ...N.foto(i, x, y), c: num(i.dataset.nevoa), s: +i.dataset.solta || 0 }; sujo = true; if (!k) { caixa.prepend(tela); N.mede(); t0 = performance.now(); caixa.classList.add('viva'); requestAnimationFrame(quadro); } } catch { /* a foto normal continua no lugar */ } };
   tela.addEventListener('webglcontextlost', e => { e.preventDefault(); vis = false; tela.remove(); caixa.classList.remove('viva'); simples(); addEventListener('scroll', simples, { passive: true }); });
   function quadro(a) {
     if (!tela.isConnected) return; requestAnimationFrame(quadro); if (!vis || document.hidden) return;
     const alvo = onde(); s += (alvo - s) * .14; if (Math.abs(alvo - s) < .0008) s = alvo; ax += (mx - ax) * .06; ay += (my - ay) * .06;
-    const i = Math.min(imgs.length - 1, Math.floor(s)), A = F[i] || F[0], B = F[i + 1] || A, p = B === A ? 0 : liso(.28, .82, s - i), ini = Math.min(1, (a - t0) / 2200), vivo = ini < 1 || (p > 0 && p < 1) || (p < 1 ? A.f || A.s : B.f || B.s) || Math.abs(mx - ax) + Math.abs(my - ay) > .004;
+    const i = Math.min(imgs.length - 1, Math.floor(s)), A = F[i] || F[0], B = F[i + 1] || A, p = B === A ? 0 : liso(.28, .82, s - i), ini = Math.min(1, (a - t0) / 2200), vivo = ini < 1 || (p > 0 && p < 1) || (p < 1 ? A.s : B.s) || Math.abs(mx - ax) + Math.abs(my - ay) > .004;
     if (!vivo && !sujo && s === alvo) return; if (ini === 1 && s === alvo && a - ult < 30) return; ult = a; sujo = s !== alvo;
-    N.pinta({ a: A, b: B, p, t: a / 1000 % 900, ini: 1 - (1 - ini) ** 2, mx: ax, my: ay, ca: A.c, cb: B.c, fogo: [A.f, B.f], solta: [A.s, B.s] });
+    N.pinta({ a: A, b: B, p, t: a / 1000 % 900, ini: 1 - (1 - ini) ** 2, mx: ax, my: ay, ca: A.c, cb: B.c, solta: [A.s, B.s] });
   }
   poe(imgs[0], 0).then(() => imgs.slice(1).forEach((x, k) => poe(x, k + 1)));
   new IntersectionObserver(e => { vis = e.at(-1).isIntersecting; sujo = true; }).observe(caixa); new ResizeObserver(() => { N.mede(); sujo = true; }).observe(tela);
